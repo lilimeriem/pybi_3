@@ -1,0 +1,7 @@
+[server]
+headless = true
+[theme]
+base = "light"
+primaryColor = "#8650C8"
+[browser]
+gatherUsageStats = false

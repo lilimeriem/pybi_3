@@ -1,0 +1,835 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Radio+Canada+Big:wght@400;500;600;700&family=Red+Hat+Display:wght@500;600;700&display=swap');
+
+html, body, .stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+[data-testid="stMainBlockContainer"],
+section.main {
+  background: {bg} !important;
+  color: {text} !important;
+  font-family: 'Radio Canada Big', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-testid="stHeader"],
+[data-testid="stToolbar"] {
+  background: transparent !important;
+  height: 2.5rem;
+  pointer-events: none !important;
+}
+[data-testid="stDecoration"],
+[data-testid="stToolbarActions"],
+[data-testid="stMainMenu"],
+[data-testid="stAppDeployButton"],
+#MainMenu,
+footer {
+  display: none !important;
+}
+
+[data-testid="stExpandSidebarButton"],
+[data-testid="stSidebarCollapseButton"],
+[data-testid="stSidebarCollapseButton"] button {
+  pointer-events: auto !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+[data-testid="stExpandSidebarButton"],
+[data-testid="stExpandSidebarButton"] * {
+  color: {primary} !important;
+}
+[data-testid="stSidebarCollapseButton"] button,
+[data-testid="stSidebarCollapseButton"] * {
+  color: {muted} !important;
+}
+
+.block-container {
+  padding: 1.5rem 2.25rem 3rem !important;
+  max-width: 1280px !important;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Red Hat Display', sans-serif !important;
+  color: {heading} !important;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+p, label, li, td, th, span, div {
+  color: {text};
+}
+
+code, pre, kbd, .pybi-mono {
+  font-family: 'Fira Code', monospace !important;
+}
+
+/* ===== Code Blocks & Inline Code (Help, Ask PyBI, Reports) ===== */
+[data-testid="stCodeBlock"],
+[data-testid="stCode"],
+pre {
+  background: {surface2} !important;
+  color: {text} !important;
+  border: 1px solid {border} !important;
+  border-radius: 12px !important;
+}
+pre code,
+[data-testid="stCodeBlock"] code,
+[data-testid="stCode"] code {
+  background: transparent !important;
+  color: {text} !important;
+}
+:not(pre) > code {
+  background: {surface2} !important;
+  color: {primary} !important;
+  padding: 0.12rem 0.4rem;
+  border-radius: 6px;
+  border: 1px solid {border};
+}
+
+/* ===== Sidebar ===== */
+section[data-testid="stSidebar"],
+section[data-testid="stSidebar"] > div {
+  background: {sidebar} !important;
+  border-right: 1px solid {border};
+}
+section[data-testid="stSidebar"][aria-expanded="true"] {
+  min-width: 272px;
+}
+section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {
+  padding: 1.15rem 0.9rem 2rem !important;
+}
+section[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
+  gap: 0.15rem;
+}
+[data-testid="stSidebarHeader"] {
+  position: absolute !important;
+  top: 1.35rem;
+  right: 0.75rem;
+  height: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  z-index: 5;
+  background: transparent !important;
+  width: auto;
+}
+
+.pybi-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.2rem 2.5rem 0 0.4rem;
+  margin-bottom: 1rem;
+}
+.pybi-logo .mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: {primary};
+  color: {bg} !important;
+  font-family: 'Red Hat Display', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pybi-logo .name {
+  font-family: 'Red Hat Display', sans-serif;
+  font-weight: 700;
+  font-size: 1.02rem;
+  line-height: 1.15;
+  color: {heading};
+}
+.pybi-logo .sub {
+  font-size: 0.74rem;
+  color: {muted} !important;
+}
+
+.pybi-group {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: {muted} !important;
+  font-weight: 600;
+  margin: 1.25rem 0 0.35rem 0.6rem;
+  padding-bottom: 0.2rem;
+  line-height: 1.2;
+}
+section[data-testid="stSidebar"] [data-testid="stElementContainer"]:has(.pybi-group) {
+  margin-bottom: 0.15rem;
+}
+
+section[data-testid="stSidebar"] .stButton {
+  margin: 0;
+}
+section[data-testid="stSidebar"] .stButton > button {
+  width: 100%;
+  justify-content: flex-start !important;
+  gap: 0.55rem;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 10px !important;
+  padding: 0.42rem 0.75rem;
+  min-height: 2.3rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  transition: background-color 100ms ease-out, color 100ms ease-out;
+}
+section[data-testid="stSidebar"] .stButton > button > div,
+section[data-testid="stSidebar"] .stButton > button [data-testid="stMarkdownContainer"] {
+  justify-content: flex-start !important;
+  text-align: left !important;
+  width: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+section[data-testid="stSidebar"] .stButton > button p {
+  color: {text} !important;
+}
+section[data-testid="stSidebar"] .stButton > button span[data-testid="stIconMaterial"] {
+  font-size: 1.15rem;
+  color: {muted} !important;
+}
+section[data-testid="stSidebar"] [data-testid="stBaseButton-secondary"]:hover,
+section[data-testid="stSidebar"] .stButton > button:hover {
+  background: {surface2} !important;
+  color: {text} !important;
+}
+section[data-testid="stSidebar"] [data-testid="stBaseButton-primary"],
+section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
+  background: {active_bg} !important;
+  color: {primary} !important;
+  border: 0 !important;
+}
+section[data-testid="stSidebar"] [data-testid="stBaseButton-primary"] *,
+section[data-testid="stSidebar"] .stButton > button[kind="primary"] p,
+section[data-testid="stSidebar"] .stButton > button[kind="primary"] span[data-testid="stIconMaterial"] {
+  color: {primary} !important;
+  font-weight: 600;
+}
+
+/* ===== Header & Dataset Status ===== */
+.pybi-crumb {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: {muted} !important;
+}
+.pybi-title {
+  font-family: 'Red Hat Display', sans-serif !important;
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: {heading} !important;
+  margin: 0.15rem 0 0.35rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.pybi-desc {
+  color: {muted} !important;
+  max-width: 65ch;
+  margin: 0.1rem 0 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.pybi-dataset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  background: {surface};
+  border: 1px solid {border};
+  font-family: 'Fira Code', monospace;
+  font-size: 0.75rem;
+  color: {text};
+}
+.pybi-dataset .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: {success};
+}
+.pybi-dataset .dot.off {
+  background: {muted};
+}
+.pybi-badge {
+  padding: 0.15rem 0.6rem;
+  border-radius: 9999px;
+  background: {active_bg};
+  color: {primary} !important;
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature Ask PyBI CTA (high contrast in both light & dark modes) */
+.st-key-hdr_ask button,
+.st-key-hdr_ask [data-testid="stBaseButton-secondary"] {
+  background: {secondary} !important;
+  border: 1px solid {secondary} !important;
+  color: {bg} !important;
+  box-shadow: none !important;
+}
+.st-key-hdr_ask button:hover,
+.st-key-hdr_ask [data-testid="stBaseButton-secondary"]:hover {
+  background: {pink} !important;
+  border-color: {pink} !important;
+}
+.st-key-hdr_ask button *,
+.st-key-hdr_ask [data-testid="stBaseButton-secondary"] * {
+  color: {bg} !important;
+}
+
+/* ===== Buttons, Inputs & Tabs ===== */
+.stApp [data-testid^="stBaseButton-"],
+.stButton > button,
+.stDownloadButton > button {
+  border-radius: 10px !important;
+  min-height: 2.5rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: background-color 100ms ease-out, border-color 100ms ease-out, color 100ms ease-out;
+}
+.stApp [data-testid="stBaseButton-secondary"],
+.stApp [data-testid="stBaseButton-secondaryFormSubmit"],
+.stApp [data-testid="stDownloadButton"] button {
+  background: {button_bg} !important;
+  color: {button_text} !important;
+  border: 1px solid {border} !important;
+  box-shadow: none !important;
+}
+.stApp [data-testid="stBaseButton-secondary"] *,
+.stApp [data-testid="stBaseButton-secondaryFormSubmit"] *,
+.stApp [data-testid="stDownloadButton"] button * {
+  color: inherit !important;
+}
+.stApp [data-testid="stBaseButton-secondary"]:hover,
+.stApp [data-testid="stDownloadButton"] button:hover {
+  background: {surface2} !important;
+  border-color: {primary} !important;
+  color: {primary} !important;
+}
+/* Primary button uses {bg} for text so both light (#FDF7FF on #4F376D) and dark (#151120 on #D8BAFA) clear >10:1 contrast */
+.stApp [data-testid="stBaseButton-primary"],
+.stButton > button[kind="primary"] {
+  background: {primary} !important;
+  color: {bg} !important;
+  border: 1px solid {primary} !important;
+}
+.stApp [data-testid="stBaseButton-primary"] *,
+.stButton > button[kind="primary"] * {
+  color: {bg} !important;
+}
+.stApp [data-testid^="stBaseButton-"]:disabled,
+.stApp [data-testid="stDownloadButton"] button:disabled {
+  background: {disabled_bg} !important;
+  color: {disabled_text} !important;
+  border-color: {border} !important;
+  opacity: 0.72 !important;
+}
+.stApp [data-testid^="stBaseButton-"]:disabled * {
+  color: {disabled_text} !important;
+}
+.stApp [data-testid^="stBaseButton-"]:focus-visible,
+.stApp [data-testid="stDownloadButton"] button:focus-visible {
+  outline: 2px solid {secondary} !important;
+  outline-offset: 2px !important;
+}
+
+input,
+textarea,
+[data-baseweb="select"] > div,
+[data-baseweb="input"],
+[data-testid="stTextInputRootElement"],
+[data-testid="stTextArea"] > div {
+  background: {input_bg} !important;
+  color: {input_text} !important;
+  border-color: {border} !important;
+  border-radius: 10px !important;
+}
+[data-testid="stTextInputRootElement"],
+[data-testid="stTextArea"] > div {
+  border: 1px solid {border} !important;
+}
+[data-testid="stTextInputRootElement"]:focus-within,
+[data-testid="stTextArea"] > div:focus-within,
+[data-baseweb="input"]:focus-within {
+  border-color: {primary} !important;
+  box-shadow: 0 0 0 2px {active_bg} !important;
+}
+[data-testid="stTextInputRootElement"] [data-baseweb="input"],
+[data-testid="stTextInputRootElement"] [data-baseweb="base-input"],
+[data-baseweb="base-input"] {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+input::placeholder,
+textarea::placeholder {
+  color: {placeholder} !important;
+  opacity: 1 !important;
+}
+input:disabled,
+textarea:disabled,
+[aria-disabled="true"] {
+  background: {disabled_bg} !important;
+  color: {disabled_text} !important;
+  opacity: 0.82;
+}
+[data-testid="stTextInputRootElement"] input,
+[data-testid="stTextArea"] textarea {
+  color: {input_text} !important;
+}
+
+[data-baseweb="tab-list"] {
+  gap: 1.5rem;
+  border-bottom: 1px solid {border};
+}
+[data-baseweb="tab"] {
+  background: transparent !important;
+  color: {muted} !important;
+  font-weight: 500;
+}
+[data-baseweb="tab"][aria-selected="true"] {
+  color: {primary} !important;
+  font-weight: 600;
+}
+[data-baseweb="tab-highlight"] {
+  background: {primary} !important;
+}
+
+/* ===== Popovers, Dropdown Menus & Calendar (Dark-Mode Safe) ===== */
+[data-baseweb="popover"],
+[data-baseweb="popover"] > div,
+[data-baseweb="menu"],
+[data-baseweb="calendar"],
+[data-baseweb="datepicker"],
+ul[role="listbox"],
+[role="listbox"] {
+  background: {surface} !important;
+  color: {text} !important;
+  border-color: {border} !important;
+}
+[data-baseweb="popover"] {
+  border: 1px solid {border} !important;
+  border-radius: 12px !important;
+  box-shadow: {shadow} !important;
+}
+[data-baseweb="popover"] *,
+[data-baseweb="menu"] *,
+[role="listbox"] * {
+  color: {text} !important;
+}
+[data-baseweb="menu"] li,
+[role="option"] {
+  background: transparent !important;
+  color: {text} !important;
+}
+[data-baseweb="menu"] li:hover,
+[role="option"][data-focused="true"],
+[role="option"]:hover,
+[role="option"][aria-selected="true"] {
+  background: {active_bg} !important;
+  color: {primary} !important;
+}
+
+/* ===== Cards, KPIs & Tables ===== */
+.pybi-card {
+  background: {surface};
+  border: 1px solid {border};
+  border-radius: 16px;
+  box-shadow: {shadow};
+  padding: 1.5rem;
+  margin: 0.75rem 0;
+}
+.pybi-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.1rem;
+}
+.pybi-muted {
+  color: {muted} !important;
+}
+
+.pybi-kpi {
+  background: {surface};
+  border: 1px solid {border};
+  border-radius: 16px;
+  box-shadow: {shadow};
+  padding: 1.25rem 1.35rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+.pybi-kpi .ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: {active_bg};
+  color: {primary};
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Material Symbols Rounded';
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+.pybi-kpi .val {
+  font-family: 'Red Hat Display', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: {heading};
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.pybi-kpi .lbl {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: {muted};
+}
+.pybi-kpi .delta {
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.pybi-table-wrap {
+  overflow-x: auto;
+  border: 1px solid {border};
+  border-radius: 16px;
+  background: {surface};
+}
+table.pybi-table,
+[data-testid="stTable"] table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.875rem;
+  background: {surface} !important;
+  color: {text} !important;
+}
+table.pybi-table th,
+[data-testid="stTable"] th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  color: {muted} !important;
+  font-weight: 600;
+  font-size: 0.75rem;
+  background: {surface2} !important;
+  border-bottom: 1px solid {border} !important;
+  white-space: nowrap;
+}
+table.pybi-table td,
+[data-testid="stTable"] td {
+  padding: 0.75rem 1rem;
+  color: {text} !important;
+  background: {surface} !important;
+  border-bottom: 1px solid {border} !important;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+table.pybi-table tr:last-child td,
+[data-testid="stTable"] tr:last-child td {
+  border-bottom: 0 !important;
+}
+table.pybi-table tr:hover td,
+[data-testid="stTable"] tr:hover td {
+  background: {surface2} !important;
+}
+
+.pybi-ok { color: {success} !important; }
+.pybi-warn { color: {warning} !important; }
+.pybi-err { color: {error} !important; }
+
+.pybi-chip {
+  display: inline-block;
+  margin: 0.15rem 0.3rem 0.15rem 0;
+  padding: 0.18rem 0.7rem;
+  border-radius: 9999px;
+  background: {active_bg};
+  color: {primary} !important;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid {border};
+}
+.pybi-logic {
+  color: {muted} !important;
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin: 0 0.3rem;
+  letter-spacing: 0.08em;
+}
+
+/* ===== Streamlit Widgets & Containers (All Pages) ===== */
+[data-baseweb="select"] {
+  background: {surface} !important;
+  border-radius: 10px !important;
+}
+[data-baseweb="select"] > div {
+  background: {surface} !important;
+  border: 1px solid {border} !important;
+}
+[data-baseweb="select"] * {
+  color: {text} !important;
+}
+[data-baseweb="select"] input {
+  background: transparent !important;
+}
+[data-baseweb="tag"] {
+  background: {active_bg} !important;
+  color: {primary} !important;
+}
+[data-baseweb="tag"] * {
+  color: {primary} !important;
+}
+
+/* Native st.metric styled like Pro KPI cards */
+[data-testid="stMetric"] {
+  background: {surface} !important;
+  border: 1px solid {border} !important;
+  border-radius: 16px !important;
+  box-shadow: {shadow};
+  padding: 1rem 1.2rem !important;
+}
+[data-testid="stMetricValue"] {
+  font-family: 'Red Hat Display', sans-serif !important;
+  font-variant-numeric: tabular-nums;
+  color: {heading} !important;
+}
+[data-testid="stMetricLabel"] * {
+  color: {muted} !important;
+}
+[data-testid="stMetricDelta"] {
+  background: {surface2} !important;
+  border-radius: 9999px;
+  padding: 0.05rem 0.55rem;
+  width: fit-content;
+}
+[data-testid="stMetricDelta"] * {
+  color: {muted} !important;
+}
+
+/* Expanders (both header and expanded body) */
+[data-testid="stExpander"],
+[data-testid="stExpander"] details,
+[data-testid="stExpander"] details > div,
+[data-testid="stExpanderDetails"] {
+  background: {surface} !important;
+  color: {text} !important;
+}
+[data-testid="stExpander"] details {
+  border: 1px solid {border} !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+[data-testid="stExpander"] summary {
+  background: {surface} !important;
+  color: {text} !important;
+}
+[data-testid="stExpander"] summary:hover {
+  background: {surface2} !important;
+}
+[data-testid="stExpander"] summary * {
+  color: {text} !important;
+}
+
+/* File Uploader (Data Import) */
+[data-testid="stFileUploaderDropzone"] {
+  background: {surface} !important;
+  border: 1px dashed {border} !important;
+  border-radius: 16px !important;
+}
+[data-testid="stFileUploaderDropzone"] *,
+[data-testid="stFileUploaderFile"] * {
+  color: {text} !important;
+}
+[data-testid="stFileUploaderDropzone"] small {
+  color: {muted} !important;
+}
+
+/* React-Aria ComboBoxes (Streamlit >=1.6x) */
+[class*="react-aria-ComboBox"] > div {
+  background: {surface} !important;
+  border: 1px solid {border} !important;
+  border-radius: 10px !important;
+}
+[class*="react-aria-ComboBox"] > div:focus-within {
+  border-color: {primary} !important;
+  box-shadow: 0 0 0 2px {active_bg} !important;
+}
+[class*="react-aria-ComboBox"] * {
+  color: {text} !important;
+}
+[class*="react-aria-Popover"],
+[class*="react-aria-Popover"] > * {
+  background: {surface} !important;
+  border-radius: 10px;
+}
+[class*="react-aria-Popover"] {
+  border: 1px solid {border} !important;
+  box-shadow: {shadow} !important;
+}
+
+/* Alerts */
+[data-testid="stAlert"] {
+  background: transparent !important;
+  border: 0 !important;
+}
+[data-testid="stAlertContainer"] {
+  background: {surface2} !important;
+  border: 1px solid {border};
+  border-radius: 12px;
+}
+[data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]) {
+  background: color-mix(in srgb, {warning} 14%, {surface}) !important;
+  border-color: {warning};
+}
+[data-testid="stAlertContainer"]:has([data-testid="stAlertContentSuccess"]) {
+  background: color-mix(in srgb, {success} 14%, {surface}) !important;
+  border-color: {success};
+}
+[data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]) {
+  background: color-mix(in srgb, {error} 14%, {surface}) !important;
+  border-color: {error};
+}
+[data-testid="stAlertContainer"] * {
+  color: {text} !important;
+}
+
+/* Segmented Controls & Number Inputs */
+[data-testid="stBaseButton-segmented_control"] {
+  background: {surface} !important;
+  color: {muted} !important;
+  border: 1px solid {border} !important;
+}
+[data-testid="stBaseButton-segmented_control"] * {
+  color: inherit !important;
+}
+[data-testid="stBaseButton-segmented_controlActive"] {
+  background: {active_bg} !important;
+  color: {primary} !important;
+  border: 1px solid {primary} !important;
+}
+[data-testid="stBaseButton-segmented_controlActive"] * {
+  color: inherit !important;
+}
+
+[data-testid="stNumberInputContainer"],
+[data-testid="stNumberInputContainer"] > div {
+  background: {surface} !important;
+  border-radius: 10px;
+}
+[data-testid="stNumberInputContainer"] button,
+[data-testid="stNumberInput"] button {
+  background: {surface2} !important;
+  color: {text} !important;
+  border: 0 !important;
+}
+[data-testid="stNumberInputContainer"] button *,
+[data-testid="stNumberInput"] button * {
+  color: {text} !important;
+  fill: {text} !important;
+}
+
+[data-testid="stDateInput"] div,
+[data-testid="stDateInput"] input {
+  background-color: {surface} !important;
+  color: {text} !important;
+  border-color: {border} !important;
+}
+[data-testid="stDateInput"] svg {
+  fill: {muted} !important;
+}
+
+[data-testid="stSlider"] [role="slider"] {
+  border-color: {primary} !important;
+}
+[data-testid="stCheckbox"] label,
+[data-testid="stRadio"] label,
+[data-testid="stRadio"] label p,
+[data-testid="stToggle"] label {
+  color: {text} !important;
+}
+[data-testid="stRadio"] [role="radiogroup"] label > div:first-child {
+  border-color: {primary} !important;
+}
+
+/* Charts, DataFrames, Chat (Ask PyBI), Forms & Dialogs */
+[data-testid="stPlotlyChart"],
+[data-testid="stVegaLiteChart"] {
+  background: {surface} !important;
+  border: 1px solid {border} !important;
+  border-radius: 16px !important;
+  padding: 0.75rem;
+}
+[data-testid="stDataEditor"] {
+  border: 1px solid {border} !important;
+  border-radius: 12px !important;
+  background: {surface} !important;
+}
+[data-testid="stDataEditor"] [role="grid"] {
+  background: {surface} !important;
+  color: {text} !important;
+}
+[data-testid="stChatMessage"] {
+  background: {surface} !important;
+  border: 1px solid {border} !important;
+  border-radius: 14px !important;
+  padding: 0.9rem 1.1rem !important;
+}
+[data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] {
+  color: {text} !important;
+}
+[data-testid="stBottom"],
+[data-testid="stBottom"] > div,
+[data-testid="stChatInput"],
+[data-testid="stChatInput"] > div {
+  background: {bg} !important;
+  color: {text} !important;
+}
+[data-testid="stChatInput"] textarea {
+  background: {input_bg} !important;
+  color: {input_text} !important;
+  border: 1px solid {border} !important;
+  border-radius: 12px !important;
+}
+[data-testid="stForm"] {
+  border: 1px solid {border} !important;
+  border-radius: 16px !important;
+  background: {surface} !important;
+}
+[data-testid="stDialog"] > div,
+[role="dialog"] > div {
+  background: {surface} !important;
+  color: {text} !important;
+  border: 1px solid {border} !important;
+  border-radius: 16px !important;
+}
+[data-testid="stDialog"] [data-testid="stMarkdownContainer"] {
+  color: {text} !important;
+}
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {
+  border: 1px solid {border} !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  background: {surface} !important;
+}
+[data-testid="stToast"] {
+  background: {surface} !important;
+  color: {text} !important;
+  border: 1px solid {border} !important;
+  border-radius: 12px !important;
+}
+
+@media (max-width: 850px) {
+  .block-container {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+  .pybi-title {
+    font-size: 1.75rem;
+  }
+}
